@@ -12,6 +12,9 @@
      - [テキストファイルの書きこみ](#anchor_tutorial_streamio_write)
      - [テキストファイルの読み込み](#anchor_tutorial_streamio_read)
      - [テキストファイルのjsonと組み合わせ](#anchor_tutorial_streamio_json)
+   - [タイマー関連](#anchor_tutorial_timer)
+     - [タイマー ONESHOT, 定期処理](#anchor_tutorial_timer_general)
+     - [タイマーを停止する](#anchor_tutorial_timer_deinit)
    - [Wi-Fi関連](#anchor_tutorial_wifi)
      - [アクセスポイントへの接続](#anchor_tutorial_wifi_ap)
      - [HTTP通信](#anchor_tutorial_wifi_http)
@@ -369,6 +372,70 @@ print(rd_dict)
 ```
 
 ---
+
+
+<a id="anchor_tutorial_timer"></a>
+
+## タイマー関連
+
+- ESP32には、タイマーモジュールが搭載されています
+
+---
+
+<a id="anchor_tutorial_timer_general"></a>
+
+### タイマー ONESHOT, 定期処理
+
+- SSIDおよびPASSは、各自の環境に合わせ変更が必要です。
+
+- サンプルコード
+```
+import machine
+import time
+
+TIMER_ID = 0
+
+
+def tmr_callbak(t):
+    print("call tmr_callbak")
+
+tmr = machine.Timer(TIMER_ID)
+
+
+# 3秒後(3000msec)、1回だけtmr_callbak()がコールされる
+tmr.init(period=3000, mode=machine.Timer.ONE_SHOT, callback=tmr_callbak)
+
+# このスリープの間にコールされる
+time.sleep(5)
+# ->"call tmr_callbak"
+
+
+# 3秒毎(3000msec)に、tmr_callbak()がコールされる
+tmr.init(period=3000, mode=machine.Timer.PERIODIC, callback=tmr_callbak)
+
+# このスリープの間にコールされる
+time.sleep(10)
+# ->"call tmr_callbak"
+# ->"call tmr_callbak"
+# ->"call tmr_callbak"
+```
+
+
+<a id="anchor_tutorial_timer_deinit"></a>
+
+### タイマーを停止する
+
+- urequestモジュールを使用する。
+- ※WiFiに接続している前提で記載します。
+  - サンプルコード - HTTP GETメソッド
+```
+tmr.deinit()
+```
+
+---
+
+
+
 
 <a id="anchor_tutorial_wifi"></a>
 
