@@ -21,6 +21,11 @@
      - [IFTTTへのリクエスト](#anchor_tutorial_wifi_ifttt)
    - [並行処理](#anchor_tutorial_thread)
    - [ソケット通信](#anchor_tutorial_socket)
+ - [参考－その他の機能](#anchor_extra)
+   - [bluetooth](#anchor_extra_ble)
+     - [温度センサーのサンプルコードの動作方法](#anchor_extra_ble_sample)
+     - [温度センサーのサンプルコードの確認方法](#anchor_extra_ble_confirm)
+
 
 ---
 ---
@@ -669,5 +674,66 @@ rcv_func :  b'send 2' ('127.0.0.1', 61289)
 ```
 
 
+
+---
+---
+
+<a id="anchor_extra"></a>
+
+# 参考－その他の機能
+
+- どこでもスイッチで使われていませんが、以下の機能も確認できます。
+
+---
+
+<a id="anchor_extra_ble"></a>
+
+## bluetooth
+
+<a id="anchor_extra_ble_sample"></a>
+
+### 温度センサーのサンプルコードの動作方法
+
+- 温度センサーのサンプルは、ESP32がセンサーとなりbluetooth接続にて、温度を返します
+  - ※どこでもスイッチには、温度センサーが搭載されていないため、ランダムな値を返します
+- サンプルコードは、[MicroPython-bluetooth](https://github.com/micropython/micropython/tree/master/examples/bluetooth)を参照してください。
+  - 下記のファイルを作業フォルダに配置します
+    - ble_advertising.py 
+    - ble_temperature.py 
+    - ble_temperature_central.py 
+    - ble_uart_peripheral.py 
+    - ble_uart_repl.py 
+  - ESP32上に上記のファイルをUploadします
+  - 以下を入力し実行します
+
+```
+>>> exec(open('ble_temperature.py').read())
+I (7010) BTDM_INIT: BT controller compile version [a482cda]
+I (14661) system_api: Base MAC address is not set, read default base MAC address from BLK0 of EFUSE
+I (14791) phy: phy_version: 4102, 2fa7a43, Jul 15 2019, 13:06:06, 0, 0
+```
+
+上記にて、bluetoothセンサーデバイスとしての準備ができました
+
+
+<a id="anchor_extra_ble_confirm"></a>
+
+### 温度センサーのサンプルコードの確認方法
+
+- 確認は、iOSアプリケーションの[BLE Scanner](https://apps.apple.com/jp/app/ble-scanner-4-0/id1221763603)を使用します
+  - 本アプリをインストール後、起動します
+- bluetoothが正しく動作していれば、"ESP32"という名前で見えます
+  - ![ble001](https://user-images.githubusercontent.com/59393206/81467270-a5fb5500-9212-11ea-970f-1893c4ef35c9.PNG)
+  - "Connect"をタップします
+- ESP32の状態を確認できます
+  - ![ble002](https://user-images.githubusercontent.com/59393206/81467271-a85daf00-9212-11ea-8dc0-5770ac0cd27d.PNG)
+  - "mpy-temp"がデバイス名として認識しています
+    - "mpy-temp"は、"ble_temperature.py"にて、初期化時に指定している名称です
+  - Serveiceをタップします
+- サービスの詳細が表示されます
+  - ![ble003](https://user-images.githubusercontent.com/59393206/81467274-ab589f80-9212-11ea-922b-42449b5c7c17.PNG)
+  - Updatingをタップします
+- 定期的に温度値（実際はランダムな値）が表示されます
+  - ![ble004](https://user-images.githubusercontent.com/59393206/81467276-adbaf980-9212-11ea-9053-d64b2bc747c1.PNG)
 
 ---
